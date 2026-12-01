@@ -3,8 +3,8 @@ import './bootstrap';
 // Import our custom CSS
 import '../css/app.css'
 
-// Import all of Bootstrap's JS
-import * as bootstrap from 'bootstrap'
+// Import only the Bootstrap Modal component needed for footer dialogs
+import 'bootstrap/js/dist/modal';
 
 import.meta.glob([
     '../images/**',
@@ -245,15 +245,31 @@ const initApp = () => {
     }
 
     if (page == 'home') {
+        let home3DStarted = false;
         const startHome3D = () => {
+            if (home3DStarted) return;
+            home3DStarted = true;
+            window.removeEventListener('scroll', onFirstInteract);
+            window.removeEventListener('wheel', onFirstInteract);
+            window.removeEventListener('touchmove', onFirstInteract);
             import('./foot3d')
                 .then(({ initHomeFoot3D }) => initHomeFoot3D())
                 .catch(() => {});
         };
-        if ('requestIdleCallback' in window) {
-            requestIdleCallback(startHome3D, { timeout: 600 });
+
+        const onFirstInteract = () => startHome3D();
+
+        if (window.scrollY > 20) {
+            startHome3D();
         } else {
-            setTimeout(startHome3D, 150);
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 20) startHome3D();
+            }, { passive: true });
+            window.addEventListener('wheel', onFirstInteract, { passive: true, once: true });
+            window.addEventListener('touchmove', onFirstInteract, { passive: true, once: true });
+            document.addEventListener('click', (e) => {
+                if (e.target.closest('.section-dot')) startHome3D();
+            });
         }
     }
 
