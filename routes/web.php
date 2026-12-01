@@ -1,5 +1,10 @@
-<?php
+﻿<?php
 
+use App\Http\Controllers\AdminAuthController;
+use App\Http\Controllers\AdminBlogController;
+use App\Http\Controllers\BlogController;
+use App\Models\Post;
+use App\Models\SiteSetting;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -11,7 +16,7 @@ Route::get('/patologie', function () {
         [
             "name" => "Onicocriptosi",
             "url" => "/patologie/onicocriptosi",
-            "img" => "onicocriptosi.jpg",
+            "img" => "onicocriptosi.webp",
             "desc" => "L’onicocriptosi, comunemente nota come unghia incarnita,
 è una lesione che si manifesta soprattutto all’alluce,
 associata ad un processo flogistico doloroso, spesso
@@ -25,7 +30,7 @@ processo infiammatorio evitandone il cronicizzarsi."
         [
             "name" => "Alluce Valgo",
             "url" => "/patologie/alluce-valgo",
-            "img" => "alluceValgo.jpg",
+            "img" => "alluceValgo.webp",
             "desc" => "Il termine “valgo” in biomeccanica indica una
 atteggiamento in eversione sul piano frontale, ne consegue
 che con “alluce valgo” si intende un dito ruotato, per
@@ -41,7 +46,7 @@ come “abduzione”."
         [
             "name" => "Metatarsalgia",
             "url" => "/patologie/metatarsalgia",
-            "img" => "metatarsalgia.jpg",
+            "img" => "metatarsalgia.webp",
             "desc" => "La metatarsalgia è un processo infiammatorio a carico dei
 tessuti molli delle teste dei metatarsi.
 I pazienti riferiscono un dolore plantare in sede all’
@@ -55,7 +60,7 @@ spesso infatti è la combinazione di più elementi."
         [
             "name" => "Dito a Martello",
             "url" => "/patologie/dito-a-martello",
-            "img" => "ditoMartello.jpg",
+            "img" => "ditoMartello.webp",
             "desc" => "Il termine \"dito a martello\" si riferisce a un atteggiamento o
 deformità caratterizzata dalla dorsiflessione della falange
 prossimale e dalla plantarflessione della falange
@@ -71,7 +76,7 @@ artrosico a carico della prima articolazione interfalangea.
         [
             "name" => "Alluce Rigido",
             "url" => "/patologie/alluce-rigido",
-            "img" => "alluceRigido.jpg",
+            "img" => "alluceRigido.webp",
             "desc" => "L’alluce rigido è una patologia a carattere degenerativo che
 porta ad una riduzione del movimento dell’articolazione
 primo metatarso-falangea.
@@ -84,7 +89,7 @@ paziente in posizione eretta.
         [
             "name" => "Fascite Plantare",
             "url" => "/patologie/fascite-plantare",
-            "img" => "fascitePlantare.jpg",
+            "img" => "fascitePlantare.webp",
             "desc" => "La fascite plantare è una patologia del piede caratterizzata
 da un processo infiammatorio a carico del legamento
 arcuato o aponeurosi plantare, struttura fibrosa che origina
@@ -95,7 +100,7 @@ distribuire il peso corporeo durante la camminata."
         [
             "name" => "Neuroma di Morton",
             "url" => "/patologie/neuroma-di-morton",
-            "img" => "morton.jpg",
+            "img" => "morton.webp",
             "desc" => "Il Neuroma di Civinini-Morton è un proliferazione non
 neoplastica ma iperplastica della guaina che riveste il
 nervo interdigitale, in particolare si manifesta sul ramo del
@@ -106,7 +111,7 @@ sua biforcazione alla radice delle dita.
         [
             "name" => "Quinto Dito Varo",
             "url" => "/patologie/quinto-dito-varo",
-            "img" => "quintoVaro.jpg",
+            "img" => "quintoVaro.webp",
             "desc" => "Il quinto dito varo, anche chiamato bunionette, è un
 atteggiamento caratterizzato da una inversione (rotazione)
 del quinto dito sul piano frontale e una sua contemporanea
@@ -140,7 +145,8 @@ Route::get('/patologie/{name}', function ($name) {
     $patologie = [
         "onicocriptosi" => [
             "name" => "Onicocriptosi",
-            "img" => "onicocriptosi.jpg",
+            "img" => "onicocriptosi.webp",
+            "meta_desc" => "Onicocriptosi (unghia incarnita) a Legnano: cause biomeccaniche, sintomi infiammatori, medicazioni e ortesi plantari conservative con il Dr. Bragagnolo.",
             "cause" => "La principale causa di questa problematica risiede in una
 disfunzione podalica, ad esempio in caso di sindrome
 pronatoria si osserva un valgismo (eversione) dell’alluce
@@ -175,7 +181,8 @@ recidivarsi del problema.
         ],
         "alluce-valgo" => [
             "name" => "Alluce Valgo",
-            "img" => "alluceValgo.jpg",
+            "img" => "alluceValgo.webp",
+            "meta_desc" => "Alluce valgo a Legnano: cause biomeccaniche, sporgenza metatarsale, sintomi e terapia conservativa con ortesi plantari su misura del Dr. Bragagnolo.",
             "cause" => "Un appoggio scorretto del piede sicuramente rappresenta
 la causa più importante di questi atteggiamenti, ad
 esempio un eccesso di pronazione di retropiede oppure un
@@ -222,7 +229,8 @@ anatomica del piede.
         ],
         "metatarsalgia" => [
             "name" => "Metatarsalgia",
-            "img" => "metatarsalgia.jpg",
+            "img" => "metatarsalgia.webp",
+            "meta_desc" => "Metatarsalgia a Legnano: dolore plantare all'avampiede, cause meccaniche, valutazione podologica e plantari su misura presso lo Studio Podologico AB.",
             "cause" => "Principale causa di metatarsalgia è un appoggio scorretto,
 infatti in caso di pronazione patologica potremmo
 osservare una adduzione del primo metatarso e
@@ -265,7 +273,8 @@ avere una distribuzione più omogenea del peso corporeo.",
         ],
         "dito-a-martello" => [
             "name" => "Dito a Martello",
-            "img" => "ditoMartello.jpg",
+            "img" => "ditoMartello.webp",
+            "meta_desc" => "Dito a martello a Legnano: differenze tra atteggiamento flessibile e deformità, sintomi, medicazioni e plantari su misura con il Dr. Andrea Bragagnolo.",
             "cause" => "La causa principale del dito a martello è un cattivo
 appoggio del piede che altera la funzionalità dei muscoli
 responsabili del movimento delle dita. Non a caso questa
@@ -296,7 +305,8 @@ deformità strutturata e quindi irreversibile."
         ],
         "alluce-rigido" => [
             "name" => "Alluce Rigido",
-            "img" => "alluceRigido.jpg",
+            "img" => "alluceRigido.webp",
+            "meta_desc" => "Alluce rigido a Legnano: ridotta mobilità articolare, cause da sovraccarico, diagnosi precoce e trattamento conservativo con plantari su misura.",
             "cause" => "Principali cause di alluce rigido, e della sofferenza della
 cartilagine di qualsiasi articolazione, sono il sovraccarico
 legato per esempio ad attività sportiva molto intensa
@@ -324,7 +334,8 @@ della patologia."
         ],
         "fascite-plantare" => [
             "name" => "Fascite Plantare",
-            "img" => "fascitePlantare.jpg",
+            "img" => "fascitePlantare.webp",
+            "meta_desc" => "Fascite plantare e tallonite a Legnano: dolore mattutino al tallone, sindrome pronatoria e cura conservativa con ortesi plantari e bendaggi funzionali.",
             "cause" => "La causa principale è sicuramente una sindrome pronatoria
 in quanto un appiattimento dell’arco plantare mediale
 comporta uno stiramento di questo legamento ma non
@@ -354,7 +365,8 @@ della cura.
         ],
         "neuroma-di-morton" => [
             "name" => "Neuroma di Civinini-Morton",
-            "img" => "morton.jpg",
+            "img" => "morton.webp",
+            "meta_desc" => "Neuroma di Civinini-Morton a Legnano: scosse e dolore interdigitale all'avampiede, diagnosi differenziale e ortesi plantari per decomprimere il nervo.",
             "cause" => "L’eziologia è da ricercarsi esclusivamente in un trauma
 cronico mediante una compressione trasversale
 dell’avampiede durante la deambulazione, che provoca
@@ -382,7 +394,8 @@ ventaglio metatarsale."
         ],
         "quinto-dito-varo" => [
             "name" => "Quinto Dito Varo",
-            "img" => "quintoVaro.jpg",
+            "img" => "quintoVaro.webp",
+            "meta_desc" => "Quinto dito varo (bunionette) a Legnano: sporgenza del quinto metatarso, cause meccaniche, sintomi da sfregamento e prevenzione con plantari su misura.",
             "cause" => "Le cause sono prevalentemente di natura meccanica ossia
 legate ad un appoggio non corretto che porta ad una
 sollecitazione eccessiva della fascia esterna
@@ -400,5 +413,136 @@ conseguente adduzione-inversione del quinto dito."
         ],
     ];
 
+    abort_unless(isset($patologie[$name]), 404);
+
     return view('patologie.show', ["name" => $name, "patologie" => $patologie]);
+});
+
+Route::get('/sitemap.xml', function () {
+    $pages = [
+        ['loc' => url('/'), 'changefreq' => 'weekly', 'priority' => '1.0'],
+        ['loc' => url('/patologie'), 'changefreq' => 'monthly', 'priority' => '0.9'],
+        ['loc' => url('/chi-sono'), 'changefreq' => 'monthly', 'priority' => '0.8'],
+        ['loc' => url('/lo-studio'), 'changefreq' => 'monthly', 'priority' => '0.8'],
+        ['loc' => url('/contatti'), 'changefreq' => 'monthly', 'priority' => '0.9'],
+    ];
+
+    $patologieSlugs = [
+        'onicocriptosi',
+        'alluce-valgo',
+        'alluce-rigido',
+        'dito-a-martello',
+        'metatarsalgia',
+        'fascite-plantare',
+        'neuroma-di-morton',
+        'quinto-dito-varo',
+    ];
+
+    foreach ($patologieSlugs as $slug) {
+        $pages[] = [
+            'loc' => url('/patologie/' . $slug),
+            'changefreq' => 'monthly',
+            'priority' => '0.8',
+        ];
+    }
+
+    if (SiteSetting::blogEnabled()) {
+        $pages[] = [
+            'loc' => url('/blog'),
+            'changefreq' => 'weekly',
+            'priority' => '0.9',
+        ];
+        foreach (Post::published()->orderByDesc('published_at')->get(['slug', 'updated_at']) as $post) {
+            $pages[] = [
+                'loc' => url('/blog/' . $post->slug),
+                'changefreq' => 'monthly',
+                'priority' => '0.7',
+                'lastmod' => $post->updated_at->toDateString(),
+            ];
+        }
+    }
+
+    $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
+    $xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
+    foreach ($pages as $page) {
+        $lastmod = $page['lastmod'] ?? date('Y-m-d');
+        $xml .= "    <url>\n";
+        $xml .= "        <loc>" . e($page['loc']) . "</loc>\n";
+        $xml .= "        <lastmod>{$lastmod}</lastmod>\n";
+        $xml .= "        <changefreq>{$page['changefreq']}</changefreq>\n";
+        $xml .= "        <priority>{$page['priority']}</priority>\n";
+        $xml .= "    </url>\n";
+    }
+    $xml .= '</urlset>';
+
+    return response($xml, 200)->header('Content-Type', 'application/xml');
+});
+
+Route::get('/llms.txt', function () {
+    $lines = [
+        '# Studio Podologico AB - Dr. Andrea Bragagnolo',
+        '',
+        '> Studio podologico a Legnano (MI) specializzato nella prevenzione e nel trattamento conservativo delle patologie del piede e nella realizzazione di ortesi plantari su misura.',
+        '',
+        '## Informazioni principali',
+        '- Professionista: Dr. Andrea Bragagnolo (Podologo)',
+        '- Indirizzo: Corso Sempione, 119 - 20025 Legnano (MI), Italia',
+        '- Telefono / WhatsApp: +39 340 8490061',
+        '- Email: dottbragagnolo@gmail.com',
+        '- Orari: Lunedi - Sabato 08:00 - 19:00 (solo su appuntamento)',
+        '- P.IVA: 03462770128',
+        '- Sito web: ' . url('/'),
+        '- Google Business: https://share.google/EMqeG6Zd1iSmDb7Cc',
+        '- MioDottore: https://www.miodottore.it/profilo/andrea-bragagnolo',
+        '',
+        '## Pagine del sito',
+        '- [Home](' . url('/') . '): Filosofia preventiva, approccio biomeccanico e prenotazione.',
+        '- [Patologie](' . url('/patologie') . '): Panoramica interattiva delle patologie del piede.',
+        '- [Chi Sono](' . url('/chi-sono') . '): Formazione universitaria, Master in Biomeccanica e collaborazione con equipe PBS.',
+        '- [Lo Studio](' . url('/lo-studio') . '): Sede a Legnano con accesso disabili su Via Girolamo Savonarola.',
+        '- [Contatti](' . url('/contatti') . '): Recapiti, mappa e orari di apertura.',
+        '',
+        '## Patologie trattate',
+        '- [Onicocriptosi (Unghia incarnita)](' . url('/patologie/onicocriptosi') . ')',
+        '- [Alluce Valgo](' . url('/patologie/alluce-valgo') . ')',
+        '- [Metatarsalgia](' . url('/patologie/metatarsalgia') . ')',
+        '- [Dito a Martello](' . url('/patologie/dito-a-martello') . ')',
+        '- [Alluce Rigido](' . url('/patologie/alluce-rigido') . ')',
+        '- [Fascite Plantare](' . url('/patologie/fascite-plantare') . ')',
+        '- [Neuroma di Civinini-Morton](' . url('/patologie/neuroma-di-morton') . ')',
+        '- [Quinto Dito Varo](' . url('/patologie/quinto-dito-varo') . ')',
+    ];
+
+    if (SiteSetting::blogEnabled()) {
+        $lines[] = '';
+        $lines[] = '## Blog e approfondimenti';
+        $lines[] = '- [Blog](' . url('/blog') . ')';
+        foreach (Post::published()->orderByDesc('published_at')->take(20)->get(['title', 'slug']) as $post) {
+            $lines[] = '- [' . $post->title . '](' . url('/blog/' . $post->slug) . ')';
+        }
+    }
+
+    return response(implode("\n", $lines) . "\n", 200)
+        ->header('Content-Type', 'text/plain; charset=UTF-8');
+});
+
+// Blog pubblico
+Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');
+Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show');
+
+// Autenticazione & Gestione Blog Admin
+Route::get('/admin/login', [AdminAuthController::class, 'showLogin'])->name('admin.login');
+Route::post('/admin/login', [AdminAuthController::class, 'login'])->name('admin.login.submit');
+Route::post('/admin/logout', [AdminAuthController::class, 'logout'])->name('admin.logout');
+
+Route::middleware('admin')->prefix('admin/blog')->name('admin.blog.')->group(function () {
+    Route::get('/', [AdminBlogController::class, 'index'])->name('index');
+    Route::post('/toggle', [AdminBlogController::class, 'toggleBlog'])->name('toggle');
+    Route::get('/create', [AdminBlogController::class, 'create'])->name('create');
+    Route::post('/', [AdminBlogController::class, 'store'])->name('store');
+    Route::get('/{post}/edit', [AdminBlogController::class, 'edit'])->name('edit');
+    Route::put('/{post}', [AdminBlogController::class, 'update'])->name('update');
+    Route::post('/{post}/publish', [AdminBlogController::class, 'publishNow'])->name('publish');
+    Route::delete('/{post}', [AdminBlogController::class, 'destroy'])->name('destroy');
+    Route::post('/upload-image', [AdminBlogController::class, 'uploadImage'])->name('upload-image');
 });

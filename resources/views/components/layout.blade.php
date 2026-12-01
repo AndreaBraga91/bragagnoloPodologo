@@ -4,25 +4,31 @@
 <head>
     <meta charset="UTF-8" />
     <link rel="icon" href="{{ Vite::asset('resources/images/logoAB.svg') }}" />
+    <link rel="apple-touch-icon" href="{{ Vite::asset('resources/images/logoAB.svg') }}" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    @if (app()->environment('production'))
+        <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    @endif
+    <meta name="robots" content="{{ $robots ?? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' }}">
     <title>{{ $title ?? 'Studio Podologico AB - Dr. Bragagnolo Andrea | Podologo a Legnano' }}</title>
-    <meta name="description" content="{{ $description ?? 'Studio podologico specializzato nel trattamento di patologie del piede. Servizi professionali di podologia a Legnano con il Dr. Bragagnolo Andrea.' }}">
+    <meta name="description" content="{{ $description ?? 'Studio podologico specializzato nel trattamento di patologie del piede, unghia incarnita, alluce valgo e plantari su misura a Legnano con il Dr. Bragagnolo Andrea.' }}">
     <meta name="author" content="Dr. Bragagnolo Andrea">
 
     <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website">
+    <meta property="og:type" content="{{ $ogType ?? 'website' }}">
+    <meta property="og:locale" content="it_IT">
+    <meta property="og:site_name" content="Studio Podologico AB - Dr. Bragagnolo Andrea">
     <meta property="og:url" content="{{ url()->current() }}">
     <meta property="og:title" content="{{ $ogTitle ?? $title ?? 'Studio Podologico AB - Dr. Bragagnolo Andrea' }}">
-    <meta property="og:description" content="{{ $ogDescription ?? $description ?? 'Studio podologico specializzato nel trattamento di patologie del piede. Servizi professionali di podologia a Legnano.' }}">
+    <meta property="og:description" content="{{ $ogDescription ?? $description ?? 'Studio podologico specializzato nel trattamento di patologie del piede a Legnano.' }}">
     <meta property="og:image" content="{{ $ogImage ?? Vite::asset('resources/images/logoAB.svg') }}">
 
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="{{ url()->current() }}">
-    <meta property="twitter:title" content="{{ $ogTitle ?? $title ?? 'Studio Podologico AB - Dr. Bragagnolo Andrea' }}">
-    <meta property="twitter:description" content="{{ $ogDescription ?? $description ?? 'Studio podologico specializzato nel trattamento di patologie del piede. Servizi professionali di podologia a Legnano.' }}">
-    <meta property="twitter:image" content="{{ $ogImage ?? Vite::asset('resources/images/logoAB.svg') }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="{{ url()->current() }}">
+    <meta name="twitter:title" content="{{ $ogTitle ?? $title ?? 'Studio Podologico AB - Dr. Bragagnolo Andrea' }}">
+    <meta name="twitter:description" content="{{ $ogDescription ?? $description ?? 'Studio podologico specializzato nel trattamento di patologie del piede a Legnano.' }}">
+    <meta name="twitter:image" content="{{ $ogImage ?? Vite::asset('resources/images/logoAB.svg') }}">
 
     <!-- Canonical URL -->
     <link rel="canonical" href="{{ url()->current() }}" />
@@ -39,17 +45,36 @@
         "@context": "https://schema.org",
         "@type": "MedicalBusiness",
         "name": "Studio Podologico AB - Dr. Bragagnolo Andrea",
+        "description": "Studio podologico specializzato nella prevenzione e nel trattamento conservativo delle patologie del piede e realizzazione di ortesi plantari su misura a Legnano.",
         "image": "{{ Vite::asset('resources/images/logoAB.svg') }}",
         "@id": "{{ url('/') }}",
         "url": "{{ url('/') }}",
-        "telephone": "+39 PHONE_NUMBER",
+        "telephone": "+39 340 8490061",
+        "email": "dottbragagnolo@gmail.com",
+        "vatID": "03462770128",
+        "medicalSpecialty": "Podiatry",
+        "founder": {
+            "@type": "Person",
+            "name": "Dr. Andrea Bragagnolo",
+            "jobTitle": "Podologo",
+            "sameAs": [
+                "https://www.miodottore.it/profilo/andrea-bragagnolo",
+                "https://share.google/EMqeG6Zd1iSmDb7Cc"
+            ]
+        },
+        "sameAs": [
+            "https://share.google/EMqeG6Zd1iSmDb7Cc",
+            "https://www.miodottore.it/profilo/andrea-bragagnolo"
+        ],
         "address": {
             "@type": "PostalAddress",
-            "streetAddress": "20025",
+            "streetAddress": "Corso Sempione, 119",
             "addressLocality": "Legnano",
-            "postalCode": "YOUR_POSTAL_CODE",
+            "addressRegion": "MI",
+            "postalCode": "20025",
             "addressCountry": "IT"
         },
+        "areaServed": ["Legnano", "Busto Arsizio", "Milano", "Alto Milanese"],
         "geo": {
             "@type": "GeoCoordinates",
             "latitude": 45.59620827107636,
@@ -58,30 +83,32 @@
         "openingHoursSpecification": [
             {
                 "@type": "OpeningHoursSpecification",
-                "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-                "opens": "09:00",
-                "closes": "18:00"
+                "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+                "opens": "08:00",
+                "closes": "19:00"
             }
         ],
         "priceRange": "€€"
     }
     </script>
+    {{ $schema ?? '' }}
 </head>
 
-<body class="overflow-x-hidden">
-    <div class="loader"
+<body style="overflow-x: clip;">
+    <a href="#main-content" class="skip-link">Salta al contenuto principale</a>
+    <div class="loader" aria-hidden="true"
         style="height: 100vh; width: 100vw; background-color: rgb(193, 186, 176); position: fixed; top:0; left:0;">
     </div>
-    <div id="nav-icon">
+    <button type="button" id="nav-icon" aria-label="Apri il menu di navigazione" aria-expanded="false" aria-controls="main-navigation">
         <span></span>
         <span></span>
         <span></span>
         <span></span>
-    </div>
+    </button>
     <a href="/" class="nav-logo fixed-top" aria-label="Torna alla home page">
         <img src="{{ Vite::asset('resources/images/logoAB.svg') }}" alt="Studio Podologico AB - Dr. Bragagnolo Andrea Logo" class="img-fluid">
     </a>
-    <nav class="container-fluid bg-beige">
+    <nav id="main-navigation" class="container-fluid bg-beige" aria-label="Menu principale" aria-hidden="true" inert>
         <div class="text-grey container-fluid">
             <div class="row vh-100 align-items-center">
                 <div class="col-12">
@@ -89,18 +116,21 @@
                     <div class="text-center display-2"><a class="navbar-link" href="/patologie" aria-label="Esplora le patologie trattate">PATOLOGIE</a></div>
                     <div class="text-center display-2"><a class="navbar-link" href="/chi-sono" aria-label="Scopri chi è il Dr. Bragagnolo">CHI SONO</a></div>
                     <div class="text-center display-2"><a class="navbar-link" href="/lo-studio" aria-label="Visita lo studio podologico">LO STUDIO</a></div>
+                    @if (\App\Models\SiteSetting::blogEnabled())
+                        <div class="text-center display-2"><a class="navbar-link" href="/blog" aria-label="Leggi il blog dello studio">BLOG</a></div>
+                    @endif
                     <div class="text-center display-2"><a class="navbar-link" href="/contatti" aria-label="Contatta lo studio">CONTATTI</a></div>
                 </div>
             </div>
         </div>
     </nav>
-    <main class="bg-beige container-fluid overflow-x-hidden" data-page="{{ $page }}">
+    <main id="main-content" tabindex="-1" class="bg-beige container-fluid" style="overflow-x: clip;" data-page="{{ $page }}">
         {{ $slot }}
     </main>
     <footer class="container-fluid bg-beige pt-3">
         <div class="row justify-content-center">
             <a href="/" class="col-12 d-flex justify-content-center">
-                <img src="{{ Vite::asset('resources/images/logoAB.svg') }}" alt="" class="footer-logo">
+                <img src="{{ Vite::asset('resources/images/logoAB.svg') }}" alt="Logo Studio Podologico AB" class="footer-logo" width="40" height="40" loading="lazy" decoding="async">
             </a>
             <div class="col-12 col-md-2 d-flex justify-content-center">
                 <div class="py-2"><a class="navbar-link" href="/">HOME</a></div>
@@ -114,6 +144,11 @@
             <div class="col-12 col-md-2 d-flex justify-content-center">
                 <div class="py-2"><a class="navbar-link" href="/lo-studio">LO STUDIO</a></div>
             </div>
+            @if (\App\Models\SiteSetting::blogEnabled())
+                <div class="col-12 col-md-2 d-flex justify-content-center">
+                    <div class="py-2"><a class="navbar-link" href="/blog">BLOG</a></div>
+                </div>
+            @endif
             <div class="col-12 col-md-2 d-flex justify-content-center">
                 <div class="py-2"><a class="navbar-link" href="/contatti">CONTATTI</a></div>
             </div>
@@ -124,9 +159,9 @@
                 <a class="link fw-semibold mx-2" href="tel:+393408490061">+39 340 8490061</a>
                 <span>|</span>
                 <a class="link fw-semibold mx-2" href="mailto:dottbragagnolo@gmail.com">dottbragagnolo@gmail.com</a>
-                <a class="mt-2" href="https://wa.me/393408490061">
-                    <img src="{{ Vite::asset('resources/images/WhatsAppButtonWhiteSmall.svg') }}" alt="chat on whatsApp"
-                        class="whatsapp">
+                <a class="mt-2" href="https://wa.me/393408490061" aria-label="Contatta lo Studio Podologico AB su WhatsApp">
+                    <img src="{{ Vite::asset('resources/images/WhatsAppButtonWhiteSmall.svg') }}" alt="Contatta lo studio su WhatsApp"
+                        class="whatsapp" loading="lazy" decoding="async">
                 </a>
                 <div>
                     <button type="button" class="btn-foot" data-bs-toggle="modal"
@@ -139,12 +174,12 @@
     </footer>
 
     <!-- Modals -->
-    <div class="modal fade" id="informazioniLegali" tabindex="-1" aria-labelledby="informazioni legali"
+    <div class="modal fade" id="informazioniLegali" tabindex="-1" aria-labelledby="informazioni-legali-label"
         aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h1 class="modal-title fs-5" id="informazioni legali">Informazioni Legali</h1>
+                    <h2 class="modal-title fs-5" id="informazioni-legali-label">Informazioni Legali</h2>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
@@ -162,19 +197,19 @@
         </div>
     </div>
 
-    <div class="modal fade" id="privacyAndCookies" tabindex="-1" aria-labelledby="privacy and cookies"
+    <div class="modal fade" id="privacyAndCookies" tabindex="-1" aria-labelledby="privacy-cookies-label"
         aria-hidden="true">
         <div class="modal-dialog modal-dialog-scrollable">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h1 class="modal-title fs-5" id="privacy and cookies">Privacy Policy e Cookie Policy</h1>
+                    <h2 class="modal-title fs-5" id="privacy-cookies-label">Privacy Policy e Cookie Policy</h2>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
                     <h2>Informativa privacy ai sensi degli artt. 13-14 del Regolamento Europeo “Privacy” (GDPR)</h2>
                     <p>
                         I dati personali da Lei inseriti, sono trattati dal proprietario del sito Dr. Bragagnolo Andrea
-                        Podologo - Corso Sempione 119 - 20025 Legnano (MI) - +393474960371 in qualità di Titolare, per
+                        Podologo - Corso Sempione 119 - 20025 Legnano (MI) - +39 340 8490061 in qualità di Titolare, per
                         finalità connesse alla fornitura dei servizi da Lei richiesti (a titolo esemplificativo:
                         richiedere informazioni, registrarsi al sito per ricevere vantaggi e offerte, ottenere
                         preventivi, effettuare pagamenti, acquistare beni e riceverli presso un domicilio da Lei

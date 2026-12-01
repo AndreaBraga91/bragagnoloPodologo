@@ -1,26 +1,30 @@
-<x-layout
+﻿<x-layout
     title="Studio Podologico AB - Dr. Bragagnolo Andrea | Podologo a Legnano"
     description="Studio podologico specializzato nel trattamento di patologie del piede. Servizi professionali di podologia a Legnano con il Dr. Bragagnolo Andrea."
     ogTitle="Studio Podologico AB - Podologo a Legnano"
     ogDescription="Scopri i servizi professionali di podologia offerti dal Dr. Bragagnolo Andrea nel suo studio a Legnano. Prenota una visita oggi!"
     ogImage="{{ Vite::asset('resources/images/logoAB.svg') }}"
     page="home">
-    <section class="vh-100 vw-100 row overflow-hidden section1">
-        <div class="col-12 col-md-6 align-self-end align-self-md-center d-flex flex-column">
-            <img src="{{ Vite::asset('resources/images/logoAB.svg') }}" alt="logo studio podologico AB" class="img-fluid logo mt-5">
+    <div id="home-foot-3d" class="home-foot-3d" aria-hidden="true"></div>
+    <section class="min-vh-100 vw-100 row align-items-center justify-content-center overflow-hidden section1 position-relative py-5 py-md-0">
+        <div class="col-12 col-md-6 align-self-end align-self-md-center d-flex flex-column mt-4 mt-md-0">
+            <img src="{{ Vite::asset('resources/images/logoAB.svg') }}" alt="logo studio podologico AB" class="img-fluid logo mt-3 mt-md-5" fetchpriority="high" decoding="async">
             <div class="logo-text d-flex flex-column align-items-center">
                 <h1 class="text-grey text-center mt-2 display-6">ANDREA BRAGAGNOLO </br>Podologo</h1>
                 <a class="btn-custom mt-2" href="/contatti" aria-label="Prenota un appuntamento con il Dr. Bragagnolo">prenota un appuntamento</a>
             </div>
         </div>
         <div class="col-12 col-md-6 align-self-end d-flex justify-content-center img-container">
-            <img src="{{ Vite::asset('resources/images/medico1.png') }}" alt="Dottor Bragagnolo, podologo" class="doc-image img-fluid">
+            <img src="{{ Vite::asset('resources/images/medico1.webp') }}" alt="Dottor Bragagnolo, podologo" class="doc-image img-fluid" fetchpriority="high" decoding="async">
+        </div>
+        <div class="position-absolute bottom-0 start-50 translate-middle-x pb-4 d-none d-md-flex justify-content-center mouse-container" aria-hidden="true">
+            <div class="mouse"></div>
         </div>
     </section>
-    <section class="vh-100 vw-100 row align-items-center justify-content-center overflow-hidden section2">
-        <div class="col-12 col-md-5 text-center d-flex flex-column align-items-center justify-content-center">
+    <section class="min-vh-100 vw-100 row align-items-center justify-content-center section2 py-5">
+        <div class="col-11 col-md-7 col-lg-6 text-center d-flex flex-column align-items-center justify-content-center section-card">
             <h2 class="fw-semibold text-grey title1">Prevenzione</h2>
-            <p class="parag-1 text-grey">
+            <p class="parag-1 text-grey mb-3">
                 Insieme delle azioni ed attività che mirano a ridurre mortalità, morbilità o effetti dovuti a determinati
                 fattori di rischio o patologie.
             </p>
@@ -33,14 +37,14 @@
                 </blockquote>
                 <cite>Albert Einstein</cite><br />
                 <img class="img-fluid sign" src="{{ Vite::asset('resources/images/Albert_Einstein_signature_1934.svg') }}"
-                    alt="Firma di Albert Einstein">
+                    alt="Firma di Albert Einstein" loading="lazy" decoding="async">
             </div>
         </div>
     </section>
-    <section class="container-fluid section d-flex overflow-hidden section3">
+    <section class="container-fluid section d-flex section3 py-5">
         <div class="bg-sky"></div>
-        <div class="row vh-100 vw-100 justify-content-center align-items-center text-1">
-            <div class="col-12 col-md-6 p-5 ">
+        <div class="row min-vh-100 vw-100 justify-content-center align-items-center text-1">
+            <div class="col-11 col-md-7 col-lg-6 section-card">
                 <h2 class="fw-semibold text-grey title3">
                     Filosofia
                 </h2>
@@ -61,9 +65,9 @@
             </div>
         </div>
     </section>
-    <section class="container-fluid section d-flex overflow-hidden section4">
-        <div class="row vh-100 vw-100 align-items-center justify-content-center text-1">
-            <div class="col-12 col-md-6 p-5 ">
+    <section class="container-fluid section d-flex section4 py-5">
+        <div class="row min-vh-100 vw-100 align-items-center justify-content-center text-1">
+            <div class="col-11 col-md-7 col-lg-6 section-card">
                 <h2 class="fw-semibold text-grey title4">
                     Missione
                 </h2>
@@ -80,9 +84,9 @@
             </div>
         </div>
     </section>
-    <section class="container-fluid section d-flex overflow-hidden section5">
-        <div class="row vh-100 vw-100 align-items-center justify-content-center text-1">
-            <div class="col-12 col-md-6 p-5 ">
+    <section class="container-fluid section d-flex section5 py-5">
+        <div class="row min-vh-100 vw-100 align-items-center justify-content-center text-1">
+            <div class="col-11 col-md-7 col-lg-6 section-card">
                 <h2 class="fw-semibold text-grey title5">
                     Visione
                 </h2>
@@ -94,7 +98,7 @@
                     anche mediante esempi di uso comune, le dinamiche che
                     regolano tale sistema in quanto disfunzioni del piede hanno
                     conseguenze anche su strutture sovrapodaliche.
-                    I pazienti infatti ignorano che lombagie o gonalgie croniche
+                    I pazienti infatti ignorano che lombalgie o gonalgie croniche
                     possano derivare dal piede e da un suo malfunzionamento,
                     causa altresì della metamorfosi della struttura podalica,
                     ritenuta erroneamente ereditaria.
@@ -106,9 +110,9 @@
             </div>
         </div>
     </section>
-    <section class="container-fluid section d-flex overflow-hidden section6">
-        <div class="row vh-100 vw-100 align-items-center justify-content-center text-1">
-            <div class="col-12 col-md-6 p-5 ">
+    <section class="container-fluid section d-flex section6 py-5">
+        <div class="row min-vh-100 vw-100 align-items-center justify-content-center text-1">
+            <div class="col-11 col-md-7 col-lg-6 section-card">
                 <h2 class="fw-semibold text-grey title6">
                     Prospettiva
                 </h2>
@@ -120,7 +124,7 @@
                     Diffondere una mentalità preventiva per ridurre il numero
                     di pazienti che ogni giorno si sottopone ad un intervento
                     chirurgico al piede, pensando di risolvere definitivamente
-                    tutti i proprio mali.
+                    tutti i propri mali.
                     Educare il paziente a dare ascolto al proprio corpo e non
                     trascurare i segnali che quest’ultimo fornisce come
                     avvertimento di qualcosa che non funziona.
